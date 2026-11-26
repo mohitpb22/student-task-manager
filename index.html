@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple student task manager built with HTML, CSS and JavaScript.">
+  <title>Student Task Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="app-title">Student Task Manager</h1>
+    <p class="subtitle">Plan your assignments, track your progress and finish on time.</p>
+  </header>
+
+  <main class="container">
+    <!-- Task entry form -->
+    <section class="card" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a New Task</h2>
+      <form id="task-form" novalidate>
+        <div class="form-row">
+          <label for="task-input" class="sr-only">Task description</label>
+          <input type="text" id="task-input" placeholder="e.g. Complete UCS 745 lab assignment" maxlength="100" autocomplete="off">
+          <label for="task-date" class="sr-only">Due date</label>
+          <input type="date" id="task-date" title="Due date (optional)">
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </div>
+        <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Summary counters -->
+    <section class="stats" aria-label="Task summary">
+      <div class="stat"><span id="total-count">0</span><small>Total</small></div>
+      <div class="stat pending"><span id="pending-count">0</span><small>Pending</small></div>
+      <div class="stat done"><span id="completed-count">0</span><small>Completed</small></div>
+    </section>
+
+    <!-- Task lists -->
+    <div class="lists">
+      <section class="card" aria-labelledby="pending-heading">
+        <h2 id="pending-heading">Pending Tasks</h2>
+        <ul id="pending-list" class="task-list"></ul>
+        <p id="pending-empty" class="empty">No pending tasks. Great job!</p>
+      </section>
+
+      <section class="card" aria-labelledby="completed-heading">
+        <div class="card-head">
+          <h2 id="completed-heading">Completed Tasks</h2>
+          <button type="button" id="clear-completed" class="btn btn-link">Clear completed</button>
+        </div>
+        <ul id="completed-list" class="task-list"></ul>
+        <p id="completed-empty" class="empty">No completed tasks yet.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>UCS 745 Cloud and DevOps &middot; Lab Assignment &middot; Tasks are saved in your browser (localStorage).</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

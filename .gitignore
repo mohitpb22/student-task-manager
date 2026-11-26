@@ -1,0 +1,18 @@
+# macOS system files
+.DS_Store
+._*
+
+# Editor and IDE folders
+.vscode/
+.idea/
+*.swp
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Dependencies (not used in this project, ignored for safety)
+node_modules/
+
+# Environment files (never commit secrets)
+.env
